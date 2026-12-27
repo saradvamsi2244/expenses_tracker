@@ -16,11 +16,12 @@ import {
   addTransaction,
   deleteTransaction,
 } from './services/expenseService';
+import { SantaHat, RedBow, HollyCorner, TopGarland } from './components/ChristmasDecor';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, deco: '🎄' },
   { id: 'transactions', label: 'Transactions', icon: ArrowLeftRight },
-  { id: 'budgets', label: 'Budgets', icon: Target },
+  { id: 'budgets', label: 'Budgets', icon: Target, deco: '🔔' },
   { id: 'reports', label: 'Reports', icon: BarChart3 },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
@@ -77,11 +78,7 @@ function MainApp() {
         amount: Number(form.amount),
       });
       setTransactions((prev) => [created, ...prev]);
-      setForm({
-        ...form,
-        amount: '',
-        description: '',
-      });
+      setForm({ ...form, amount: '', description: '' });
       setShowModal(false);
     } catch (err) {
       setError(err.message);
@@ -97,36 +94,51 @@ function MainApp() {
 
   return (
     <div className="app-shell">
-      {/* Desktop Sidebar */}
+      {/* Subtle White Snowfall */}
+      <div className="snow-container" aria-hidden="true">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span
+            key={i}
+            className="snowflake"
+            style={{
+              left: `${(i * 5.8) % 100}%`,
+              fontSize: `${12 + (i % 4) * 5}px`,
+              opacity: 0.45 + (i % 3) * 0.2,
+              animationDuration: `${7 + (i % 5) * 2.5}s`,
+              animationDelay: `${(i * 0.5) % 6}s`,
+            }}
+          >
+            {i % 2 === 0 ? '❄' : '❅'}
+          </span>
+        ))}
+      </div>
+
+      {/* Desktop Gingerbread Accents */}
+      <span className="ginger-left" aria-hidden="true">🍪</span>
+      <span className="ginger-right" aria-hidden="true">🍪</span>
+
+      {/* Left Sidebar */}
       <aside className="sidebar">
-        <div style={{ fontWeight: 700, fontSize: 18, color: '#064e3b', padding: '6px 10px 18px' }}>
+        <div className="brand-wrap">
           Expense Tracker
+          <SantaHat style={{ top: -14, right: -8, transform: 'rotate(14deg)' }} />
         </div>
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+
+        {NAV_ITEMS.map(({ id, label, icon: Icon, deco }) => {
           const active = activeTab === id;
           return (
             <button
               key={id}
               onClick={() => setActiveTab(id)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 12px',
-                borderRadius: 10,
-                border: 'none',
-                background: active ? '#ecfdf5' : 'transparent',
-                color: active ? '#059669' : '#475569',
-                fontWeight: active ? 600 : 500,
-                cursor: 'pointer',
-                textAlign: 'left',
-              }}
+              className={`nav-btn ${active ? 'active' : ''}`}
             >
               <Icon size={18} />
-              {label}
+              <span>{label}</span>
+              {deco && <span className="nav-deco" aria-hidden="true">{deco}</span>}
             </button>
           );
         })}
+
         <button
           onClick={signOut}
           style={{
@@ -134,11 +146,12 @@ function MainApp() {
             display: 'flex',
             alignItems: 'center',
             gap: 10,
-            padding: '10px 12px',
+            padding: '10px 14px',
             borderRadius: 10,
             border: 'none',
             background: 'transparent',
-            color: '#ef4444',
+            color: '#dc2626',
+            fontWeight: 500,
             cursor: 'pointer',
           }}
         >
@@ -149,70 +162,88 @@ function MainApp() {
 
       {/* Main Content */}
       <main className="main-content">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <h1 style={{ margin: 0, fontSize: 22, textTransform: 'capitalize' }}>{activeTab}</h1>
-          <button
-            onClick={() => setShowModal(true)}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '9px 14px',
-              borderRadius: 10,
-              border: 'none',
-              background: '#10b981',
-              color: '#fff',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <Plus size={16} /> Add
+        {/* Top SVG Garland & String Lights */}
+        <div style={{ margin: '0 -32px 6px' }}>
+          <TopGarland />
+        </div>
+
+        {/* Title & Add Button */}
+        <div className="page-header">
+          <h1 className="page-title">
+            {activeTab}
+            <SantaHat style={{ top: -14, right: -22, transform: 'rotate(14deg)' }} />
+          </h1>
+          <button onClick={() => setShowModal(true)} className="add-btn snow-cap">
+            <Plus size={16} /> Add 🎁
+            <RedBow style={{ top: -10, right: -8, transform: 'rotate(12deg) scale(0.85)' }} />
           </button>
         </div>
 
         {error && <p style={{ color: '#dc2626' }}>{error}</p>}
 
-        {/* Summary Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 14, marginBottom: 24 }}>
-          <div style={{ background: '#fff', padding: 18, borderRadius: 14, border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: 13, color: '#64748b' }}>Income</div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#059669' }}>₹{totals.income.toFixed(2)}</div>
+        {/* Summary Cards with Snow Caps & Holly Corners */}
+        <div className="cards-grid">
+          <div className="xmas-card snow-cap snow-cap-right">
+            <div>
+              <div className="card-label">Income</div>
+              <div className="card-value" style={{ color: '#059669' }}>
+                ₹{totals.income.toFixed(2)}
+              </div>
+            </div>
+            <span className="card-icon" aria-hidden="true">🎁</span>
+            <HollyCorner style={{ bottom: -6, right: -6 }} />
           </div>
-          <div style={{ background: '#fff', padding: 18, borderRadius: 14, border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: 13, color: '#64748b' }}>Expense</div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#e11d48' }}>₹{totals.expense.toFixed(2)}</div>
+
+          <div className="xmas-card snow-cap snow-cap-right">
+            <div>
+              <div className="card-label">Expense</div>
+              <div className="card-value" style={{ color: '#e11d48' }}>
+                ₹{totals.expense.toFixed(2)}
+              </div>
+            </div>
+            <span className="card-icon" aria-hidden="true">🧦</span>
+            <HollyCorner style={{ bottom: -6, right: -6 }} />
           </div>
-          <div style={{ background: '#fff', padding: 18, borderRadius: 14, border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: 13, color: '#64748b' }}>Net Balance</div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: '#0f172a' }}>₹{totals.net.toFixed(2)}</div>
+
+          <div className="xmas-card snow-cap snow-cap-right">
+            <div>
+              <div className="card-label">Net Balance</div>
+              <div className="card-value" style={{ color: '#0f172a' }}>
+                ₹{totals.net.toFixed(2)}
+              </div>
+            </div>
+            <span className="card-icon" aria-hidden="true">⭐🎄</span>
+            <HollyCorner style={{ bottom: -6, right: -6 }} />
           </div>
         </div>
 
-        {/* Transactions List */}
-        <div style={{ background: '#fff', borderRadius: 14, border: '1px solid #e2e8f0', padding: 16 }}>
-          <h3 style={{ margin: '0 0 12px', fontSize: 16 }}>Recent Transactions</h3>
+        {/* Recent Transactions Panel */}
+        <div className="transactions-panel snow-cap">
+          <h3 style={{ margin: '0 0 14px', fontSize: 16, color: '#0f172a' }}>
+            Recent Transactions
+          </h3>
           {transactions.length === 0 ? (
-            <p style={{ color: '#64748b', fontSize: 14 }}>No transactions yet. Tap + Add to record one.</p>
+            <p style={{ color: '#64748b', fontSize: 14 }}>
+              No transactions yet. Tap + Add to record one.
+            </p>
           ) : (
             transactions.map((t) => (
-              <div
-                key={t.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  padding: '10px 0',
-                  borderBottom: '1px solid #f1f5f9',
-                }}
-              >
+              <div key={t.id} className="tx-row">
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: 14 }}>{t.description || t.category}</div>
+                  <div style={{ fontWeight: 600, fontSize: 14 }}>
+                    {t.description || t.category}
+                  </div>
                   <div style={{ fontSize: 12, color: '#64748b' }}>
                     {t.category} • {t.payment_method} • {t.date}
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <span style={{ fontWeight: 700, color: t.type === 'income' ? '#059669' : '#e11d48' }}>
+                  <span
+                    style={{
+                      fontWeight: 700,
+                      color: t.type === 'income' ? '#059669' : '#e11d48',
+                    }}
+                  >
                     {t.type === 'income' ? '+' : '-'}₹{Number(t.amount).toFixed(2)}
                   </span>
                   <button
@@ -244,7 +275,7 @@ function MainApp() {
                 gap: 2,
                 background: 'none',
                 border: 'none',
-                color: active ? '#059669' : '#64748b',
+                color: active ? '#0b6e4f' : '#64748b',
                 fontSize: 11,
                 fontWeight: active ? 600 : 500,
                 cursor: 'pointer',
@@ -268,7 +299,7 @@ function MainApp() {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(15, 23, 42, 0.4)',
+            background: 'rgba(15, 23, 42, 0.45)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -287,9 +318,10 @@ function MainApp() {
               display: 'flex',
               flexDirection: 'column',
               gap: 10,
+              borderTop: '4px solid #0b6e4f',
             }}
           >
-            <h3 style={{ margin: '0 0 6px' }}>Add Transaction</h3>
+            <h3 style={{ margin: '0 0 6px', color: '#0b6e4f' }}>Add Transaction 🎁</h3>
             <select
               value={form.type}
               onChange={(e) => setForm({ ...form, type: e.target.value })}
@@ -340,7 +372,7 @@ function MainApp() {
               </button>
               <button
                 type="submit"
-                style={{ flex: 1, padding: 10, borderRadius: 8, border: 'none', background: '#10b981', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
+                style={{ flex: 1, padding: 10, borderRadius: 8, border: 'none', background: '#0b6e4f', color: '#fff', fontWeight: 600, cursor: 'pointer' }}
               >
                 Save
               </button>
